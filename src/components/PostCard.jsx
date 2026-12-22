@@ -7,11 +7,15 @@ export default function PostCard({ post }) {
     return new Date(dateString).toLocaleDateString('id-ID', options).toUpperCase();
   };
 
-  // Fallback image handling if API image is missing or blocked
-  const thumbnailUrl =
+  // Get image URL from API and rewrite domain to use local Vite proxy
+  const rawUrl =
     post.small_image?.[0]?.url ||
     post.medium_image?.[0]?.url ||
-    'https://via.placeholder.com/400x300?text=No+Image';
+    '';
+
+  const thumbnailUrl = rawUrl
+    ? rawUrl.replace('https://assets.suitdev.com', '')
+    : `https://picsum.photos/seed/${post.id}/400/300`;
 
   return (
     <article className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300 flex flex-col h-full border border-gray-100">
@@ -21,10 +25,13 @@ export default function PostCard({ post }) {
           src={thumbnailUrl}
           alt={post.title}
           loading="lazy"
+          referrerPolicy="no-referrer"
           className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
           onError={(e) => {
+            // Prevent infinite loop if fallback fails
             e.target.onerror = null;
-            e.target.src = 'https://via.placeholder.com/400x300?text=Image+Unavailable';
+            // Fallback to a consistent seeded image per post ID
+            e.target.src = `https://picsum.photos/seed/${post.id}/400/300`;
           }}
         />
       </div>
