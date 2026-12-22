@@ -11,10 +11,8 @@ export default function Header({ activeMenu = 'Ideas' }) {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
 
-      // Track if user has scrolled past top
       setIsScrolled(currentScrollY > 50);
 
-      // Hide header when scrolling down, show when scrolling up
       if (currentScrollY > lastScrollY && currentScrollY > 80) {
         setIsVisible(false);
       } else {
@@ -39,12 +37,10 @@ export default function Header({ activeMenu = 'Ideas' }) {
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-        {/* Logo */}
         <a href="/" className="text-white font-bold text-2xl tracking-tight">
           suit<span className="font-light">media</span>
         </a>
 
-        {/* Navigation Menu */}
         <nav className="hidden md:flex items-center space-x-8">
           {NAV_ITEMS.map((item) => {
             const isActive = item === activeMenu;

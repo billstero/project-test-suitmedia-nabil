@@ -5,7 +5,6 @@ import PostCard from '../components/PostCard';
 import Pagination from '../components/Pagination';
 
 export default function Ideas() {
-  // Read initial state from URL parameters so it persists on refresh
   const getInitialParams = () => {
     const params = new URLSearchParams(window.location.search);
     return {
@@ -25,7 +24,6 @@ export default function Ideas() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Sync URL query params whenever state changes
   useEffect(() => {
     const params = new URLSearchParams();
     params.set('page', page);
@@ -34,7 +32,6 @@ export default function Ideas() {
     window.history.replaceState({}, '', `${window.location.pathname}?${params.toString()}`);
   }, [page, size, sort]);
 
-  // Fetch data from proxied API
   useEffect(() => {
     const fetchIdeas = async () => {
       setLoading(true);
@@ -68,7 +65,6 @@ export default function Ideas() {
     fetchIdeas();
   }, [page, size, sort]);
 
-  // Reset to page 1 when changing sort or items per page
   const handleSizeChange = (e) => {
     setSize(Number(e.target.value));
     setPage(1);
@@ -90,7 +86,6 @@ export default function Ideas() {
       <Banner />
 
       <main className="max-w-7xl mx-auto px-6 py-12">
-        {/* Controls Bar */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10 text-sm text-gray-700">
           <div>
             Showing <span className="font-semibold">{meta.from} - {meta.to}</span> of{' '}
@@ -98,7 +93,6 @@ export default function Ideas() {
           </div>
 
           <div className="flex flex-wrap items-center gap-6">
-            {/* Show per page */}
             <div className="flex items-center gap-2">
               <label htmlFor="show-per-page">Show per page:</label>
               <select
@@ -113,7 +107,6 @@ export default function Ideas() {
               </select>
             </div>
 
-            {/* Sort by */}
             <div className="flex items-center gap-2">
               <label htmlFor="sort-by">Sort by:</label>
               <select
@@ -129,7 +122,6 @@ export default function Ideas() {
           </div>
         </div>
 
-        {/* Content Grid */}
         {loading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {Array.from({ length: size > 8 ? 8 : size }).map((_, idx) => (
@@ -149,7 +141,6 @@ export default function Ideas() {
           </div>
         )}
 
-        {/* Pagination */}
         {!loading && !error && (
           <Pagination
             currentPage={page}

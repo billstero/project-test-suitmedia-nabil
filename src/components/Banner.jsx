@@ -17,11 +17,9 @@ export default function Banner({
     <section
       className="relative w-full h-[460px] md:h-[520px] overflow-hidden mt-20"
       style={{
-        // Diagonal cut at the bottom without modifying the image file
         clipPath: 'polygon(0 0, 100% 0, 100% 78%, 0 100%)',
       }}
     >
-      {/* Background Image with Parallax */}
       <div
         className="absolute inset-0 w-full h-[120%] bg-cover bg-center"
         style={{
@@ -32,7 +30,6 @@ export default function Banner({
         <div className="absolute inset-0 bg-black/55" />
       </div>
 
-      {/* Text Content with Faster Parallax */}
       <div
         className="relative z-10 h-full flex flex-col items-center justify-center text-center text-white px-4 pb-16"
         style={{

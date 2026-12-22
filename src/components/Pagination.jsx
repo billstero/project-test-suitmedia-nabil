@@ -21,7 +21,6 @@ export default function Pagination({ currentPage, totalPages, onPageChange }) {
 
   return (
     <div className="flex items-center justify-center space-x-2 mt-14 mb-16">
-      {/* First & Prev */}
       <button
         onClick={() => onPageChange(1)}
         disabled={currentPage === 1}
@@ -37,7 +36,6 @@ export default function Pagination({ currentPage, totalPages, onPageChange }) {
         &lsaquo;
       </button>
 
-      {/* Page Numbers */}
       {getPageNumbers().map((page) => (
         <button
           key={page}
@@ -52,7 +50,6 @@ export default function Pagination({ currentPage, totalPages, onPageChange }) {
         </button>
       ))}
 
-      {/* Next & Last */}
       <button
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
